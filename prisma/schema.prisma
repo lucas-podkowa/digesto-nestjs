@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model TipoDoc {
+  id          Int         @id @default(autoincrement())
+  nombre      String
+  descripcion String?     @db.Text
+  activo      Boolean     @default(true)
+  documentos  Documento[]
+
+  @@map("tipo_doc")
+}
+
+model Documento {
+  id        Int      @id @default(autoincrement())
+  numero    String?
+  tipoDocId Int      @map("tipo_doc_id")
+  archivo   String
+  resumen   String?  @db.Text
+  texto     String?  @db.Text
+  fecha     DateTime
+  tipoDoc   TipoDoc  @relation(fields: [tipoDocId], references: [id])
+
+  @@map("documento")
+}
+
+model Empresa {
+  id          Int        @id @default(autoincrement())
+  razonSocial String     @map("razon_social")
+  cuit        String     @unique
+  convenios   Convenio[]
+
+  @@map("empresa")
+}
+
+model TipoConvenio {
+  id          Int        @id @default(autoincrement())
+  nombre      String
+  descripcion String?    @db.Text
+  activo      Boolean    @default(true)
+  convenios   Convenio[]
+
+  @@map("tipo_convenio")
+}
+
+model Convenio {
+  id             Int          @id @default(autoincrement())
+  numero         String?
+  tipoConvenioId Int          @map("tipo_convenio_id")
+  archivo        String
+  resumen        String?      @db.Text
+  texto          String?      @db.Text
+  fecha          DateTime
+  empresaId      Int          @map("empresa_id")
+  tipoConvenio   TipoConvenio @relation(fields: [tipoConvenioId], references: [id])
+  empresa        Empresa      @relation(fields: [empresaId], references: [id])
+
+  @@map("convenio")
+}

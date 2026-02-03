@@ -1,0 +1,12 @@
+# Este archivo se usa automáticamente junto con docker-compose.yml
+# Útil para configuraciones específicas de desarrollo local
+version: '3.8'
+services:
+  postgres:
+    # Exponer pgAdmin para gestión visual (opcional)
+    # Descomentar si deseas usar pgAdmin
+    # ports:
+    #   - "5050:80"
+    environment:
+      # Variables adicionales para desarrollo
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=es_AR.UTF-8"
